@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="az">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#07152d">
+<title>2027 — Yeni ilin mübarək!</title>
+<style>
+:root{--gold:#ffd889;--cream:#fff8e9;--blue:#07152d}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;color:var(--cream);font-family:Georgia,'Times New Roman',serif;background:radial-gradient(ellipse at 50% 0%,#254a72 0,#102844 38%,#07152d 78%);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(120deg,transparent 30%,#ffffff08 50%,transparent 70%);animation:shine 9s linear infinite}
+@keyframes shine{from{transform:translateX(-100%)}to{transform:translateX(100%)}}
+.snow{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:2}
+.flake{position:absolute;top:-20px;color:#fff;opacity:.8;animation:fall linear infinite;text-shadow:0 0 8px #fff}
+@keyframes fall{to{transform:translateY(110vh) translateX(35px);opacity:.15}}
+main{position:relative;z-index:3;min-height:100vh;display:grid;place-items:center;padding:30px 16px}
+.card{width:min(680px,100%);text-align:center;padding:clamp(25px,6vw,55px) clamp(20px,6vw,60px);border:1px solid #f5d89b66;border-radius:28px;background:linear-gradient(145deg,#102947dd,#08172deF);box-shadow:0 24px 80px #0008,inset 0 0 40px #ffffff08;backdrop-filter:blur(12px)}
+.eyebrow{letter-spacing:.28em;text-transform:uppercase;font:12px Arial,sans-serif;color:#e9c987}
+h1{font-size:clamp(42px,9vw,76px);line-height:1.02;margin:14px 0;color:var(--gold);text-shadow:0 0 24px #ffcb6b55}
+.subtitle{font:14px Arial,sans-serif;letter-spacing:.12em;color:#d7e4f4}
+.tree{font-size:clamp(65px,15vw,110px);margin:12px 0 4px;filter:drop-shadow(0 0 18px #f7d77a55);animation:sway 3s ease-in-out infinite}
+@keyframes sway{50%{transform:rotate(2deg) scale(1.04)}}
+form{margin:26px auto 0;max-width:430px}
+label{display:block;font:13px Arial,sans-serif;color:#d8e4f3;margin-bottom:9px}
+input{width:100%;padding:16px 18px;border-radius:14px;border:1px solid #e7ca8c88;background:#ffffff12;color:white;font-size:17px;text-align:center;outline:none}
+input::placeholder{color:#b6c4d5}
+input:focus{border-color:var(--gold);box-shadow:0 0 0 3px #ffd88922}
+button{margin-top:13px;width:100%;border:0;border-radius:14px;padding:16px 20px;background:linear-gradient(110deg,#e8bd69,#fff0bd);color:#14233a;font-weight:bold;font-size:16px;cursor:pointer;box-shadow:0 8px 25px #e6bd6950;transition:.2s}
+button:hover{transform:translateY(-2px);filter:brightness(1.06)}
+.message{display:none;margin-top:25px;animation:appear .8s ease both}
+@keyframes appear{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.message h2{font-size:clamp(27px,6vw,42px);color:var(--gold);margin:0 0 14px}
+.message p{font-size:clamp(16px,3.5vw,19px);line-height:1.75;color:#f1f4fa;margin:10px 0}
+.signature{color:var(--gold)!important;font-style:italic;margin-top:20px!important}
+.again{max-width:220px;background:#ffffff12;color:#f8e5bd;border:1px solid #e7ca8c66;box-shadow:none}
+footer{font:11px Arial,sans-serif;letter-spacing:.12em;color:#9fb1c7;margin-top:27px}
+canvas{position:fixed;inset:0;pointer-events:none;z-index:1}
+</style>
+</head>
+<body>
+<div class="snow" id="snow"></div><canvas id="fx"></canvas>
+<main><section class="card">
+<div class="eyebrow">✦ yeni başlanğıclar ✦</div>
+<div class="tree">🎄</div>
+<div class="subtitle">2027 • ÜMİD • SEVGİ • XOŞBƏXTLİK</div>
+<h1>Yeni ilin<br>mübarək!</h1>
+<p style="color:#dce7f4;line-height:1.6">Bu kiçik sürprizdə sənə aid bir təbrik var.<br>Adını yaz və sehrli anı kəşf et ✨</p>
+<form id="nameForm">
+<label for="person">SƏNƏ NECƏ MÜRACİƏT EDİM?</label>
+<input id="person" maxlength="35" autocomplete="given-name" placeholder="Adını bura yaz..." required>
+<button type="submit">Təbrikimi aç ✨</button>
+</form>
+<div class="message" id="message" aria-live="polite">
+<h2 id="hello"></h2>
+<p>Arzu edirəm ki, 2027-ci il sənə bol sevinc, möhkəm can sağlığı, uğur və unudulmaz xatirələr gətirsin.</p>
+<p>Qoy yeni ildə ürəyindən keçən gözəl arzular bir-bir gerçəkləşsin. Həyatında səni gülümsədən insanlar, xoş xəbərlər və gözlənilməz möcüzələr çox olsun.</p>
+<p>Geridə qalan çətinliklər keçmişdə qalsın, qarşında isə ümidlə dolu yeni yollar açılsın. Hər günün dünəndən daha gözəl olsun! ❤️</p>
+<p class="signature">Yeni ilin mübarək!<br>Sevgi və ən xoş arzularla ✨</p>
+<button class="again" id="again" type="button">Başqa ad yaz</button>
+</div>
+<footer>MADE WITH ✦ FOR A BRIGHTER 2027</footer>
+</section></main>
+<script>
+const snow=document.getElementById('snow');
+for(let i=0;i<75;i++){const f=document.createElement('span');f.className='flake';f.textContent=Math.random()>.5?'❄':'✧';f.style.left=Math.random()*100+'%';f.style.fontSize=(8+Math.random()*13)+'px';f.style.animationDuration=(7+Math.random()*13)+'s';f.style.animationDelay=(-Math.random()*20)+'s';snow.appendChild(f)}
+const form=document.getElementById('nameForm'), input=document.getElementById('person'), msg=document.getElementById('message');
+form.addEventListener('submit',e=>{e.preventDefault();const name=input.value.trim();if(!name)return;document.getElementById('hello').textContent=`Əziz ${name},`;form.style.display='none';msg.style.display='block';burst()});
+document.getElementById('again').addEventListener('click',()=>{msg.style.display='none';form.style.display='block';input.value='';input.focus()});
+const c=document.getElementById('fx'),ctx=c.getContext('2d');let bits=[];
+function resize(){c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio;ctx.setTransform(devicePixelRatio,0,0,devicePixelRatio,0,0)}resize();addEventListener('resize',resize);
+function burst(){for(let j=0;j<5;j++){let x=Math.random()*innerWidth,y=innerHeight*(.2+Math.random()*.35);for(let i=0;i<48;i++){let a=Math.PI*2*i/48,s=1+Math.random()*4;bits.push({x,y,vx:Math.cos(a)*s,vy:Math.sin(a)*s,life:65+Math.random()*25,r:1+Math.random()*2})}}}
+function draw(){ctx.clearRect(0,0,innerWidth,innerHeight);bits=bits.filter(b=>b.life>0);for(const b of bits){ctx.globalAlpha=Math.max(0,b.life/85);ctx.fillStyle='#'+(['ffd889','fff4cf','9edbff'][Math.floor(b.life)%3]);ctx.beginPath();ctx.arc(b.x,b.y,b.r,0,Math.PI*2);ctx.fill();b.x+=b.vx;b.y+=b.vy;b.vy+=.025;b.life--}ctx.globalAlpha=1;requestAnimationFrame(draw)}draw();
+</script>
+</body></html>
